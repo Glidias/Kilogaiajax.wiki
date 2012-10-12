@@ -1,0 +1,3 @@
+Q: My server can't seem to parse a JSON output from site.xml via the site.php file. What should I do?
+
+A: If your online server lacks the proper PHP version to convert site.xml to json, you'd need to first run scripts/site.php on your localhost (like WAMP) which has the requirements, copy+paste the output into a custom json file and declare the custom path to the json in your html page template(s). Refer to the script block under the OPTIONALS section in index.html for declaring a different json path. Another way is to convert site.xml to a json via some Javascript solution, but you'll have to ensure it matches the JSON format being used in Kilogaiajax.

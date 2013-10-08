@@ -7,7 +7,7 @@ Kilogaiajax is a javascript framework (requiring JQuery) to help develop and man
 3. A fallback to HTML4 browers via SWFAddress (hashbang) routing.
 4. Default transition in/out methods for pages, event hooks for transitions and phases before/after preloading, before/after transitioning in a page, before/after going to a particular valid route branch, when a deeplink/navigation event occurs due to SWFAddress/History API or Hash change,etc. 
 5. Javascript redirection for HTML4 browers to landing page, with hashbang included, in order to clean up misleading ambiguous URLs (eg. About page vs Homepage ? "about.html#/home" ) in the address bar.
-6. Resolving hashbanged URLs vs non-hashbanged (HTML5) urls in the context of a particular website when landing on a website page with a deeplink.
+6. Resolving between hashbanged URLs vs non-hashbanged (HTML5) urls when landing on a website page with a deeplinked/secondary page, depending on your browser.
 
 Note: Some ajax sites (in particular apps), may simply involve a single compiled .css file and library compiled .js file that is used for the entire site that already includes all the class instances/functions to be created/executed for specific pages/routes. Currently, Kilogaiajax doesn't support this paradigm by default (ie. load all assets at once, load plain html only afterwards...). After all, this approach would seem more friendly/flexible for all types of sites, including applications. It mainly results in overall less repeated http loading dependencies/load calls (which is an intention of Ajax, actually), to avoid the problem when loading pages with varied page-specific assets. 
 

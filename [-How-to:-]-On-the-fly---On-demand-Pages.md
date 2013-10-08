@@ -1,3 +1,3 @@
-I encountered this problem when developing websites with potentially numerous static/dynamically generated links (eg. blogs-articles/project-pages, etc.).  What happens if ajaxified (or user-inputted browser urls) aren't explicitly found in the site.xml, but you still need to transition into those pages as if it's an Ajax-based page? This guide provides a workaround to get around such a "limitation".
+I encountered this problem when developing websites with potentially numerous static/dynamically generated links (eg. blogs-articles/project-pages, etc.).  What happens if ajaxified anchor links (or user-inputted browser urls) aren't explicitly found in the site.xml, but you still need to transition into those pages as if it's an Ajax-based page? This guide provides a workaround to get around such a "limitation".
 
 wip.

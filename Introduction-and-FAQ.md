@@ -1,6 +1,6 @@
 # What is Kilogaiajax?
 
-Kilogaiajax is a javascript framework (requiring JQuery) to help develop and manage ajax-driven websites with full SEO support (via History API). This means it provides a way to dynamically load pages (ie. HTML content) to be transitioned in, with changing URL addresses in the browser, without having to refresh the browser. However, some websites may have additional needs when loading content pages by Ajax, and Kilogaiajax supports the following features to fill in the gap:
+Kilogaiajax is a javascript framework (requiring JQuery) to help develop and manage ajax-driven websites with full SEO support (via History API for HTML5 browsers or SWFAddress for HTML4 browsers). This means it provides a way to dynamically load pages (ie. HTML content) to be transitioned in, with changing URL addresses in the browser, without having to refresh the browser. However, some websites may have additional needs when loading content pages by Ajax, and Kilogaiajax supports the following features to fill in the gap:
 
 1. Page specific assets that you wish to preload, such as page-specific .css files, .js files, text files and images. 
 2. Page-specific javascript code to run for a particular page once all assets are preloaded!

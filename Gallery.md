@@ -1,6 +1,6 @@
 ### List of websites that use Kilogaiajax:
 
-From ajaxifying static site pages, to PHP-based pages or CMS-based pages, here's a list of sites that currently use the framework:
+From ajaxifying raw static site .html pages, to PHP-based pages or CMS-based pages, here's a list of sites that currently use the framework:
 
 1. Kilo Studio - http://kilo.sg/ 
 2. O'Connors - http://www.oconnors.co/

@@ -2,8 +2,8 @@
 
 From ajaxifying raw static site .html pages, to PHP-based pages or CMS-based pages, here's a list of sites that currently use the framework:
 
-1. Kilo Studio - http://kilo.sg/ 
-2. O'Connors - http://www.oconnors.co/
+1. Kilo Studio - http://kilo.sg
+2. O'Connors - http://www.oconnors.co
 3. AidCom - http://aidcom.net
 4. Motion  - http://www.motion.sg
 5. Dominie Press - http://www.dominie.com.sg

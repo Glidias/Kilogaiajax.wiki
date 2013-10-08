@@ -1,3 +1,0 @@
-Q: My server can't seem to parse a JSON output from site.xml via the site.php file. What should I do?
-
-A: If your online server lacks the proper PHP version to convert site.xml to json, you'd need to first run scripts/site.php on your localhost (like WAMP) which has the requirements, copy+paste the output into a custom json file and declare the custom path to the json in your html page template(s). You have to copy+paste and re-save the json file everytime you make site.xml changes. Refer to the script block under the OPTIONALS section in index.html for declaring a different json path.

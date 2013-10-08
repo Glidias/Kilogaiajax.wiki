@@ -3,11 +3,12 @@
 Kilogaiajax is a javascript framework (requiring JQuery) to help develop and manage ajax-driven websites with full SEO support (via History API for HTML5 browsers or SWFAddress for HTML4 browsers). This means it provides a way to dynamically load pages (ie. HTML content) to be transitioned in, with changing URL addresses in the browser, without having to refresh the browser. However, some websites may have additional needs when loading content pages by Ajax, and Kilogaiajax supports the following features to fill in the gap:
 
 1. Page specific assets that you wish to preload, such as page-specific .css files, .js files, text files and images. 
-2. Page-specific javascript code to run for a particular page once all assets are preloaded!
+2. Page-specific javascript code to run for a particular HTML page once all assets are preloaded!
 3. A fallback to HTML4 browers via SWFAddress (hashbang) routing.
 4. Default transition in/out methods for pages, event hooks for transitions and phases before/after preloading, before/after transitioning in a page, before/after going to a particular valid route branch, when a deeplink/navigation event occurs due to SWFAddress/History API or Hash change,etc. 
 5. Javascript redirection for HTML4 browers to landing page, with hashbang included, in order to clean up misleading ambiguous URLs (eg. About page vs Homepage ? "about.html#/home" ) in the address bar.
 6. Resolving between hashbanged URLs vs non-hashbanged (HTML5) urls when landing on a website page with a deeplinked/secondary page, depending on your browser.
+7. Built-in Google Analytics tracking support for pages, or you could use the event hooks to perform your own tracking.
 
 Note: Some ajax sites (in particular apps), may simply involve a single compiled .css file and library compiled .js file that is used for the entire site that already includes all the class instances/functions to be created/executed for specific pages/routes. Currently, Kilogaiajax doesn't support this paradigm by default (ie. load all assets at once, load plain html only afterwards...). After all, this approach would seem more friendly/flexible for all types of sites, including applications. It mainly results in overall less repeated http loading dependencies/load calls (which is an intention of Ajax, actually), to avoid the problem when loading pages with varied page-specific assets. 
 

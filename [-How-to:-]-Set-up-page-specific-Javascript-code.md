@@ -52,4 +52,4 @@ Your page javascript could also potentially run standalone with/without the Kilo
 	
 	if (!window["Gaiajax"]) $(document).ready(gaiaReady); 
 
-Sometimes, i use the above format if there are certain browers or environments in which I want to keep the same page Javascript functionality, but not use the Gaiajax framework for ajax-transitioning of pages. For such environments, I omit loading the framework.
+Sometimes, i use the above format if there are certain browers or environments in which I want to keep the same page Javascript functionality, but keep Gaiajax optional. For such environments, I omit loading the `site.js` framework file itself.

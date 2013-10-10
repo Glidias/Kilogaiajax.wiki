@@ -11,4 +11,4 @@ Here's a list of all the variables are declared in global namespace for the main
 * `gaiaTransitionOut`  (Function)
 * `gaiaTransitionOutComplete`  (Function)
 
-I did consider placing all "gaia" properties within the `Gaiajax` object to minimize global namespace pollution. However, since i wanted certain coding brevity when it came to declaring certain variables within global scope, I decided to leave this out at top-level.
+I did consider placing all "gaia" properties within the `Gaiajax` object to minimize global namespace pollution. However, since i wanted certain coding brevity when it came to declaring certain variables within global scope, I decided to leave these out at top-level.

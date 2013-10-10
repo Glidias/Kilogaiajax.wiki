@@ -22,7 +22,7 @@ You can refer to the page template [here](https://github.com/Glidias/Kilogaiajax
 	}
 
 
-Have your page file .js be preloaded in the Site XML as well. Basically, what you're doing is declaring a temporary global variable `gaiaReady` to act as an initialization method (in order to defer initialization process once all other assets are preloaded). Whenever a JS file finishes loading in Kilogaiajax, the JS code runs immediately. Thus, preloading a JS file is akin to simply executing the code.
+Have your page file .js be preloaded in the Site XML as well. Basically, what you're doing is declaring a temporary global variable `gaiaReady` to act as an initialization method (in order to defer initialization process till all other assets are preloaded). Whenever a JS file finishes loading in Kilogaiajax, the JS code runs immediately. Thus, preloading a JS file is akin to simply executing the code.
 
 When your page exits (ie. removed from the DOM right after transitioning contents out has completed), `gaiaReady` is deleted. 
 

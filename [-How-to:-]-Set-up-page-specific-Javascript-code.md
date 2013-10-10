@@ -28,7 +28,7 @@ When your page exits (ie. removed from the DOM right after transitioning content
 
 There are other ways (example link to be provided soon) to actually initialize page code functionality through the use of Kilogaiajax event hooks. Currently, this system works mainly for seperate page javascript files that are always preloaded together with the rest of the assets.
 
-Your page javascript could potentially run standalone without the Kilogaiajax using the following format:
+Your page javascript could also potentially run standalone without the Kilogaiajax framework using the following format:
 
 
 	gaiaReady = function() { 
@@ -50,4 +50,4 @@ Your page javascript could potentially run standalone without the Kilogaiajax us
 
 	}
 	
-	if (!window["Gaiajax"]) $(document).ready(gaiaReady);
+	if (!window["Gaiajax"]) $(document).ready(gaiaReady); 

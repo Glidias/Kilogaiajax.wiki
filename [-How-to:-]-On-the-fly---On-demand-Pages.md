@@ -4,7 +4,7 @@ The basic premise is to consider whether to dynamically add a page, given a navi
 
 	Gaiajax.api.onSiteXMLReady.add( function() {
 		var gaiaOnDemandHandler = function() {
-                   // given current situation, consider whether to use Gaiajax.api.setOnDemandPage()
+                   // given current situation, consider whether to use Gaiajax.api.setOnDemandPage() and how to use it
                 }
 		Gaiajax.api.onChange.add( gaiaOnDemandHandler) ;
 		gaiaOnDemandHandler();

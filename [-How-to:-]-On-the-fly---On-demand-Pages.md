@@ -3,10 +3,15 @@ I encountered this problem when developing websites with potentially numerous st
 The basic premise is to consider whether to dynamically add a page, given a navigation change that occurs (or when you first enter the website). (This "change" will happen as a deeplink, since the page isn't declared in the Site XML explicitly. The objective is to prevent this from happening by hooking the `onChange` event to consider whether dynamically add a page into the Site Model beforehand via `Gaiajax.api.setOnDemandPage()` method.  Also, your "landing page" must also be considered right after the Site Model is loaded and parsed, to be added into the Site Model. Thus, this is the basic code structure you use:
 
 	Gaiajax.api.onSiteXMLReady.add( function() {
-		var gaiaOnDemandHandler = function() {
-                   // given current situation, consider whether to use Gaiajax.api.setOnDemandPage() and what parameters to use if so.
-                }
-		Gaiajax.api.onChange.add( gaiaOnDemandHandler) ;
+		var gaiaOnDemandHandler = function(href) {		
+			var srcURL =   api.getSrcURL(href  || window.location.href);
+			if ( !Gaiajax.api.getPageBySrc(srcURL) ) {
+				// no page such page for src attribute is currently found in Site Model, prepare to call Gaiajax.api.setOnDemandPage() with relavant parameters as determined from srcURL
+			}
+		}	
+		Gaiajax.api.setOnDemandPageHandler(gaiaOnDemandHandler);  // to capture gaiaHrefLinks
+		Gaiajax.api.onChange.add( gaiaOnDemandHandler) ;  // to capture history back/forward navigation changes 
+		
 		gaiaOnDemandHandler();
 	});
 
@@ -19,6 +24,6 @@ Here's a basic rundown of the parameters for `setOnDemandPage()`:
 * `branchPath` (Optional) Where to place this page in the Site Model XML, either at root or some available branch path location.  (NOTE: Currently, I do not have the functionality to dynamically add branches on the fly....so, the branch location must be available in the site XML already. Dynamically adding branch paths is  a Roadmap feature.)
 * `id` (Required) The "id" attribute of the page.
 * `assetBranchPath` (Optional) A branch path pointing to a page node found in the Site XML, which contains asset nodes to use for the newly added page.
-* `title` (Required)  The "title" attribute of the page.
+* `title` (Optional)  The "title" attribute of the page. If left null or empty string, it'll be "Untitled". If you are unsure of what title to use (because the nature of the page hasn't been determined yet), you could use a string consisting of an empty space `" "` first, and later assign the title  dynamically through some other means when the  page's HTML contents are ready.
 
 wip. more detail and examples.

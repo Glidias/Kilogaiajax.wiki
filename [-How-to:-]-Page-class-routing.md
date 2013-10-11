@@ -1,6 +1,6 @@
 If you're using something like a single compiled monolithic JS file to store all your application/page-related functionality, and do not wish to preload individual page-specific JS files, you can still use Kilogaiajax and initialize your pages accordingly. Here's a possible way to go about it.
 
-### 1. Load your application code with the single JS file
+### 1. Load your application code with the single compiled JS file
 
 Example app structure, a single initialized application instance yet to be started:
 

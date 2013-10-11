@@ -7,13 +7,12 @@ The basic premise is to consider whether to dynamically add a page, given a navi
 			var srcURL =   Gaiajax.api.getSrcURL(href  || window.location.href);
 			if ( !Gaiajax.api.getPageBySrc(srcURL) ) {
 				// no page such page for src attribute is currently found in Site Model, 
-                                // Prepare to call Gaiajax.api.setOnDemandPage() with relavant parameters as determined from srcURL.
+                          // Prepare to call Gaiajax.api.setOnDemandPage() (if needed) with relevant parameters as determined from srcURL.
 			}
 		}	
 		Gaiajax.api.setOnDemandPageHandler(gaiaOnDemandHandler);  // to capture gaiaHrefLinks when they are being clicked upon
 		Gaiajax.api.onChange.add( gaiaOnDemandHandler) ;  // to capture browser history back/forward navigation 
-		
-		gaiaOnDemandHandler();
+		gaiaOnDemandHandler(); // to determine if current URL is valid
 	});
 
 
@@ -22,8 +21,7 @@ Here's a basic rundown of the parameters for `setOnDemandPage()`:
 `setOnDemandPage(src:String, branchPath:String, id:String, assetBranchPath:String, title:String)`
 
 * `src` (Required) The "src" attribute of the page.
-* `branchPath` (Optional) Where to place this page in the Site Model XML, either at root or some available branch path location.  (NOTE: Currently, I do not have the functionality to dynamically add branches on the fly....so, the branch location must be available in the site XML already. Dynamically adding branch paths is  a Roadmap feature.)
+* `branchPath` (Required) Where to place this page in the Site Model XML, either at root (eg. an empty string `""`) or some available branch path location (eg. `"blog"` or something like `"page-container/section/"`).  (NOTE: Currently, I do not have the functionality to dynamically add branches on the fly....so, the branch location must be available in the site XML already. Dynamically adding branch paths is  a Roadmap feature.)
 * `id` (Required) The "id" attribute of the page.
 * `assetBranchPath` (Optional) A branch path pointing to a page node found in the Site XML, which contains asset nodes to use for the newly added page.
 * `title` (Optional)  The "title" attribute of the page. If left null or empty string, it'll be "Untitled". If you are unsure of what title to use (because the nature of the page hasn't been determined yet), you could use a string consisting of an empty space `" "` first, and later assign the title  dynamically through some other means when the  page's HTML contents are ready.
-

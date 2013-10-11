@@ -13,7 +13,7 @@ This is the basic code structure you use:
 	Gaiajax.api.onSiteXMLReady.add( function() {		
 		var gaiaOnDemandHandler = function(href, jqAnchor) { 
 			var srcURL =   Gaiajax.api.getSrcURL(href  || window.location.href);
-			if ( href || !Gaiajax.api.getPageBySrc(srcURL) ) {
+			if ( !Gaiajax.api.getPageBySrc(srcURL) ) { 
 				// no page such page for src attribute is currently found in Site Model, 
                           // Prepare to call Gaiajax.api.setOnDemandPage() (if needed) with relevant parameters as determined from srcURL.
 			}

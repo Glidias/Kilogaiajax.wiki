@@ -2,7 +2,6 @@ If your targeted online server environment cannot run PHP, or you wish to optimi
 
 In your head tag, (not necessarily) right after importing the framework....
 
-        <script src="js/site.js"></script>
 	<script type="text/javascript">
              gaiaSiteJson = "json/site.json"
 	</script>

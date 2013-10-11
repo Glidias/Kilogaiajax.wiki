@@ -20,3 +20,5 @@ Here's a basic rundown of the parameters for `setOnDemandPage()`:
 * `id` (Required) The "id" attribute of the page.
 * `assetBranchPath` (Optional) A branch path pointing to a page node found in the Site XML, which contains asset nodes to use for the newly added page.
 * `title` (Required)  The "title" attribute of the page.
+
+wip. more detail and examples.

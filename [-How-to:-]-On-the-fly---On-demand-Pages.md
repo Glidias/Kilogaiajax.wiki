@@ -1,9 +1,17 @@
 I encountered this problem when developing websites with potentially numerous static/dynamically generated links (eg. blogs-articles/project-pages, etc.).  What happens if ajaxified anchor links (or user-inputted browser urls) aren't explicitly found in the site.xml, but you still need to transition into those pages (or preload specific stuff) as if it's an Ajax-based page? This guide provides a workaround to get around such a limitation, allowing you to dynamically add (on-the-fly/on-demand) valid pages to specific branches in your Site Model structure at runtime in order to successfully transition into those pages!
 
-The basic premise is to consider whether to dynamically add a page, given a navigation change that occurs (or when you first enter the website). (This "change" will happen as a deeplink, since the page isn't declared in the Site XML explicitly. The objective is to prevent this from happening by hooking the `onChange` event to consider whether dynamically add a page into the Site Model beforehand via `Gaiajax.api.setOnDemandPage()` method.  Also, your "landing page" must also be considered right after the Site Model is loaded and parsed, to be added into the Site Model. Also, you need to check whether to add a page on demand whenever an ajax link is being clicked upon. Thus, this is the basic code structure you use:
+The basic premise is to consider whether to dynamically add a page, given a navigation change that occurs (or when you first enter the website). (This "change" will happen as a deeplink, since the page isn't declared in the Site XML explicitly. The objective is to prevent this from happening by hooking the `onChange` event to consider whether dynamically add a page into the Site Model beforehand via `Gaiajax.api.setOnDemandPage()` method.  Also, your "landing page" must also be considered right after the Site Model is loaded and parsed, to be added into the Site Model. Also, you need to check whether to add a page on demand whenever an ajax link is being clicked upon.  Thus, you need to create a specifc handler method to handle this:
+
+The structure of the handler method goes like this:
+
+`function( href:String, jqAnchor:JQuery)`
+* `href`   - (Optional) If an anchor tag is clicked, this parameter contains the href attribute value.
+* `jqAnchor` - (Optional) If an anchor tag is clicked, this parameter contains the JQuery for the anchor tag.
+
+This is the basic code structure you use:
 
 	Gaiajax.api.onSiteXMLReady.add( function() {		
-		var gaiaOnDemandHandler = function(href, jqAnchor) { // 2nd parameter refers to JQuery anchor tag element being clicked upon, if any.
+		var gaiaOnDemandHandler = function(href, jqAnchor) { 
 			var srcURL =   Gaiajax.api.getSrcURL(href  || window.location.href);
 			if ( !Gaiajax.api.getPageBySrc(srcURL) ) {
 				// no page such page for src attribute is currently found in Site Model, 
@@ -14,7 +22,6 @@ The basic premise is to consider whether to dynamically add a page, given a navi
 		Gaiajax.api.onChange.add( gaiaOnDemandHandler) ;  // to capture browser history back/forward navigation 
 		gaiaOnDemandHandler(); // to determine if current URL is valid
 	});
-
 
 Here's a basic rundown of the parameters for `setOnDemandPage()`:
 

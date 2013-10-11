@@ -7,4 +7,3 @@ In your head tag, (not necessarily) right after importing the framework....
              gaiaSiteJson = "json/site.json"
 	</script>
 
-Yup, that' simple.  Declare where the json file is located.

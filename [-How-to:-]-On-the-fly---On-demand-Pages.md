@@ -16,7 +16,7 @@ Here's a basic rundown of the parameters for `setOnDemandPage()`:
 `setOnDemandPage(src:String, branchPath:String, id:String, assetBranchPath:String, title:String)`
 
 * `src` (Required) The "src" attribute of the page.
-* `branchPath` (Optional) Where to place this page in the Site Model XML, either at root or some available branch path location.  (NOTE: Currently, I do not have the functionality to dynamically add branches on the fly....so, the branch location must be available in the site XML already. Dynamically adding branch paths should be a Roadmap feature.)
+* `branchPath` (Optional) Where to place this page in the Site Model XML, either at root or some available branch path location.  (NOTE: Currently, I do not have the functionality to dynamically add branches on the fly....so, the branch location must be available in the site XML already. Dynamically adding branch paths is  a Roadmap feature.)
 * `id` (Required) The "id" attribute of the page.
 * `assetBranchPath` (Optional) A branch path pointing to a page node found in the Site XML, which contains asset nodes to use for the newly added page.
 * `title` (Required)  The "title" attribute of the page.

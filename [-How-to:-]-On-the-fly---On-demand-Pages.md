@@ -5,8 +5,8 @@ The basic premise is to consider whether to dynamically add a page, given a navi
 The structure of the handler method goes like this:
 
 `function( href:String, jqAnchor:JQuery)`
-* `href`   - (Optional) If an anchor tag is clicked, this parameter contains the href attribute value.
-* `jqAnchor` - (Optional) If an anchor tag is clicked, this parameter contains the JQuery for the anchor tag.
+* `href`   - If an anchor tag is clicked, this parameter contains the href attribute value.
+* `jqAnchor` - If an anchor tag is clicked, this parameter contains the JQuery for the anchor tag.
 
 This is the basic code structure you use:
 

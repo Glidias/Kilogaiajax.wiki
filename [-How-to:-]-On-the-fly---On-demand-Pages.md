@@ -4,7 +4,7 @@ The basic premise is to consider whether to dynamically add a page, given a navi
 
 	Gaiajax.api.onSiteXMLReady.add( function() {
 		var gaiaOnDemandHandler = function(href) {		
-			var srcURL =   api.getSrcURL(href  || window.location.href);
+			var srcURL =   Gaiajax.api.getSrcURL(href  || window.location.href);
 			if ( !Gaiajax.api.getPageBySrc(srcURL) ) {
 				// no page such page for src attribute is currently found in Site Model, prepare to call Gaiajax.api.setOnDemandPage() with relavant parameters as determined from srcURL
 			}

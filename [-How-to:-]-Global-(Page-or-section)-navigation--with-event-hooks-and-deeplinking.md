@@ -1,3 +1,1 @@
 Basically, if you follow the `//GLOBAL NAVIGATION` example as found in https://github.com/Glidias/Kilogaiajax/blob/master/js/main.js, it should work in most cases as a "catch-all"  solution. It should even work with nested navigation links. What it does is, it scans through all anchor tags and applies a "selected" class to any relevant links based off the destination branch `Gaiajax.api.getTargetPage().path`.
-
-wip2 (provide an explanation of the code based off the API and perhaps simpler examples, also, for deeplinking cases)

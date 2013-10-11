@@ -73,4 +73,4 @@ METHOD 2 - direct setting of "gaiaReady" to page class method
 		
 	//});
 
-NOTE: The above script should be run in the head tag.
+NOTE: The above initialization scripts should be loaded in the head tag and not loaded via Site XML itself. This is especially true if you're using the Gaia.api.onSiteXMLReady hook.

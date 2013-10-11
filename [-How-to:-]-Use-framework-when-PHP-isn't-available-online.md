@@ -7,6 +7,6 @@ In your head tag, just declare the global variable to where the json file is loc
 	</script>
 
 
-Another way is to simply write your Site Model JSON by hand, but is' quite a pain to do so.
+
 
 

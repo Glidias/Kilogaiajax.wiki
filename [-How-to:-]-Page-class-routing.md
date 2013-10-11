@@ -72,3 +72,5 @@ METHOD 2 - direct setting of "gaiaReady" to page class method
 		});
 		
 	//});
+
+NOTE: The above script should be run in the head tag.

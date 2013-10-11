@@ -35,7 +35,7 @@ In this case, I put my own attribute `className` inside the page node.
 		</page>
 	</site>
 
-### 3. Initialize the correct page class method using custom attribute the Site XML 
+### 3. Initialize the correct page class method using the custom attribute 
 
 Using "onSiteXMLReady" as an event hook to initialize your application is optional ( i commented it off). In some cases, you'd want the Site Model to be available before executing your application's main() method. 
 

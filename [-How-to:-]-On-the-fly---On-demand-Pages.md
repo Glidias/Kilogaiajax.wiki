@@ -2,8 +2,8 @@ I encountered this problem when developing websites with potentially numerous st
 
 The basic premise is to consider whether to dynamically add a page, given a navigation change that occurs (or when you first enter the website). (This "change" will happen as a deeplink, since the page isn't declared in the Site XML explicitly. The objective is to prevent this from happening by hooking the `onChange` event to consider whether dynamically add a page into the Site Model beforehand via `Gaiajax.api.setOnDemandPage()` method.  Also, your "landing page" must also be considered right after the Site Model is loaded and parsed, to be added into the Site Model. Also, you need to check whether to add a page on demand whenever an ajax link is being clicked upon. Thus, this is the basic code structure you use:
 
-	Gaiajax.api.onSiteXMLReady.add( function() {
-		var gaiaOnDemandHandler = function(href) {		
+	Gaiajax.api.onSiteXMLReady.add( function() {		
+		var gaiaOnDemandHandler = function(href, jqAnchor) { // 2nd parameter refers to JQuery anchor tag element being clicked upon, if any.
 			var srcURL =   Gaiajax.api.getSrcURL(href  || window.location.href);
 			if ( !Gaiajax.api.getPageBySrc(srcURL) ) {
 				// no page such page for src attribute is currently found in Site Model, 

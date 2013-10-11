@@ -1,5 +1,7 @@
 If you're using something like a single compiled monolithic JS file to store all your application/page-related functionality, and do not wish to preload individual page-specific JS files, you can still use Kilogaiajax and initialize your pages accordingly. Here's a possible way to go about it.
 
+### 1. Load your application code with the single JS file
+
 Example app structure, a single initialized application instance yet to be started:
 
 	var myApp = new (function() {
@@ -21,14 +23,27 @@ Example app structure, a single initialized application instance yet to be start
 		
 	})();
 
+### 2. Prepare Site XML with your own custom attributes or data
 
-Using "onSiteXMLReady" as an event hook to intiialize your application is optional. In this case, I wanted the Site Model to be ready before doing anything. 
+In this case, I put my own attribute `className` inside the page node. 
+
+	<?xml version="1.0" encoding="utf-8" ?>
+	<site title="Kilogaiajax Example App: %PAGE%">
+		<page>
+			<page id="home" src="home.html" title="Home" className="HomePage"></page>
+			<page id="about" src="about.html" title="About Us" className="AboutPage"></page>
+		</page>
+	</site>
+
+### 3. Initialize the correct page class method using custom attribute the Site XML 
+
+Using "onSiteXMLReady" as an event hook to initialize your application is optional ( i commented it off). In some cases, you'd want the Site Model to be available before executing your application's main() method. 
 
 I've listed several METHODS you can choose from. It's up to you to decide how you want to remotely initialize your pages before transiting them in.
 
 METHOD 1 - direct execution of page class method initialization code before transitioning it in
 
-	Gaiajax.api.onSiteXMLReady( function() {
+	//Gaiajax.api.onSiteXMLReady( function() {
 		
 		myApp.main();
 
@@ -42,12 +57,12 @@ METHOD 1 - direct execution of page class method initialization code before tran
 			}
 		});	
 		
-	});
+	//});
 
 
 METHOD 2 - direct setting of "gaiaReady" to page class method
 
-	Gaiajax.api.onSiteXMLReady( function() {
+	//Gaiajax.api.onSiteXMLReady( function() {
 		
 		myApp.main();
 		
@@ -56,4 +71,4 @@ METHOD 2 - direct setting of "gaiaReady" to page class method
 			gaiaReady = myApp[appClassName] || myApp.BaseDefaultPage;  // setup temporary 'gaiaReady' in global scope
 		});
 		
-	});
+	//});

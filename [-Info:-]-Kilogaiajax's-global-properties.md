@@ -4,6 +4,7 @@ Here's a list of all the variables are declared in global namespace for the main
 * `GaiaDebug`  (Class)
 * `GaiaSignal` (Class)
 * `gaiaRedirect` (String)
+* `gaiaSiteJson` (String)
 * `gaiaReady`  (Function)
 * `gaiaTransitionIn`  (Function)
 * `gaiaTransitionInComplete`  (Function)

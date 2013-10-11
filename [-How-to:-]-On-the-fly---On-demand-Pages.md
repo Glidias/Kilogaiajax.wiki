@@ -9,8 +9,8 @@ The basic premise is to consider whether to dynamically add a page, given a navi
 				// no page such page for src attribute is currently found in Site Model, prepare to call Gaiajax.api.setOnDemandPage() with relavant parameters as determined from srcURL
 			}
 		}	
-		Gaiajax.api.setOnDemandPageHandler(gaiaOnDemandHandler);  // to capture gaiaHrefLinks
-		Gaiajax.api.onChange.add( gaiaOnDemandHandler) ;  // to capture history back/forward navigation changes 
+		Gaiajax.api.setOnDemandPageHandler(gaiaOnDemandHandler);  // to capture gaiaHrefLinks when they are being clicked upon
+		Gaiajax.api.onChange.add( gaiaOnDemandHandler) ;  // to capture browser history back/forward navigation 
 		
 		gaiaOnDemandHandler();
 	});

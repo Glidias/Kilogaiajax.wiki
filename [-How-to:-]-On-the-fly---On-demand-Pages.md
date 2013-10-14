@@ -35,14 +35,15 @@ Here's a basic rundown of the parameters for `setOnDemandPage()`:
 
 ### Simple catch-all example
 
-A simple "catch-all" pages example that involves adding **any** HTML page dynamically on the fly (uniquely identifying pages by their html page name without file extension) at site root level (without any asset dependencies), is found below. Using this approach, you could even theoretically keep your site.xml empty (i think..) without having to explicitly declare any other pages (except maybe the homepage).
+A simple "catch-all" pages example that involves adding **any** HTML page dynamically on the fly (uniquely identifying pages by their html page name without file extension) at site root level (without any asset dependencies), is found below. Using this approach, you could even theoretically keep your site.xml empty (i think..) without having to explicitly declare any other pages (except maybe the homepage). You'd, however, need to explicitly specify a "data-title" attribute to any ajaxified anchor link, in order to determine the the page title to set by javascript. (Or, you could determine this through some other means later, once the HTML content is loaded and ready)
 
 
 	Gaiajax.api.onSiteXMLReady.add( function() {		
 		var gaiaOnDemandHandler = function(href, jqAnchor) { 
 			var srcURL =   Gaiajax.api.getSrcURL(href  || window.location.href);
 			if ( !Gaiajax.api.getPageBySrc(srcURL) ) { 
-				Gaiajax.api.setOnDemandPage(srcURL, "", srcURL.split("/").pop().split(".")[0], null, jqAnchor ? (jqAnchor.data("title") || document.title) : document.title )
+               var pageId = srcURL.split("/").pop().split(".")[0];  // this could be set to a fixed string value like "myOnDemandPage" and it should still work...
+				Gaiajax.api.setOnDemandPage(srcURL, "", pageId, null, jqAnchor ? (jqAnchor.data("title") || document.title) : document.title )
 			}
 		}	
 		Gaiajax.api.setOnDemandPageHandler(gaiaOnDemandHandler);  

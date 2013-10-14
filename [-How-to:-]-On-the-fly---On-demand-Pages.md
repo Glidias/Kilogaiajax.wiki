@@ -32,3 +32,22 @@ Here's a basic rundown of the parameters for `setOnDemandPage()`:
 * `id` (Required) The "id" attribute of the page.
 * `assetBranchPath` (Optional) A branch path pointing to a page node found in the Site XML, which contains asset nodes to use for the newly added page.
 * `title` (Optional)  The "title" attribute of the page. If left null or empty string, it'll be "Untitled". If you are unsure of what title to use (because the nature of the page hasn't been determined yet), you could use a string consisting of an empty space `" "` first, and later assign the title  dynamically through some other means when the  page's HTML contents are ready.
+
+### Simple catch-all example
+
+A simple "catch-all" pages example that involves adding **any** HTML page dynamically on the fly (uniquely identifying pages by their html page name without file extension) at site root level (without any asset dependencies), is found below. Using this approach, you could even theoretically keep your site.xml empty (i think..) without having to explicitly declare any other pages (except maybe the homepage).
+
+
+	Gaiajax.api.onSiteXMLReady.add( function() {		
+		var gaiaOnDemandHandler = function(href, jqAnchor) { 
+			var srcURL =   Gaiajax.api.getSrcURL(href  || window.location.href);
+			if ( !Gaiajax.api.getPageBySrc(srcURL) ) { 
+				Gaiajax.api.setOnDemandPage(srcURL, "", srcURL.split("/").pop().split(".")[0], null, jqAnchor ? (jqAnchor.data("title") || document.title) : document.title )
+			}
+		}	
+		Gaiajax.api.setOnDemandPageHandler(gaiaOnDemandHandler);  
+		Gaiajax.api.onChange.add( gaiaOnDemandHandler) ;  back/forward navigation 
+		gaiaOnDemandHandler(); 
+	});
+
+Thus, this will allows you to transition seamlessly to ANY html content without having to declare them explicitly in the site.xml.

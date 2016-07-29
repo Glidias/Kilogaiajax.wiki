@@ -1,12 +1,14 @@
 I encountered this problem when developing websites with potentially numerous static/dynamically generated links (eg. blogs-articles/project-pages, etc.).  What happens if ajaxified anchor links (or user-inputted browser urls) aren't explicitly found in the site.xml, but you still need to transition into those pages (or preload specific stuff) as if it's an Ajax-based page? This guide provides a workaround to get around such a limitation, allowing you to dynamically add (on-the-fly/on-demand) valid pages to specific branches in your Site Model structure at runtime in order to successfully transition into those pages!
 
-The basic premise is to consider whether to dynamically add a page, given a navigation change that occurs (or when you first enter the website). (This "change" will happen as a deeplink, since the page isn't declared in the Site XML explicitly. The objective is to prevent this from happening by hooking the `onChange` event to consider whether dynamically add a page into the Site Model beforehand via `Gaiajax.api.setOnDemandPage(handler:Function)` method.  Also, your "landing page" must also be considered right after the Site Model is loaded and parsed, to be added into the Site Model. Also, you need to check whether to add a page on demand whenever an ajax link is being clicked upon.  Thus, you need to create a specifc handler method to handle this:
+The basic premise is to consider whether to dynamically add a page, given a navigation change that occurs (or when you first enter the website). (This "change" will happen as a deeplink, since the page isn't declared in the Site XML explicitly. The objective is to prevent this from happening by hooking the `onChange` event to consider whether dynamically add a page into the Site Model beforehand via `Gaiajax.api.setOnDemandPage(handler:Function)` method.  
+
+Generally, you need to check whether to add a page-on-demand whenever an ajax link is being clicked upon (or navigation occurs via History forward/back). Also, when you first land upon the page, you need to check whether the current address bar URL refers to a specific dynamic Gaia page to be loaded on demand.  Thus, you need to create a specifc handler method to handle these cases:
 
 The structure of the handler method goes like this:
 
 `function( href:String, jqAnchor:JQuery)`
-* `href`   - If an anchor tag is clicked, this parameter contains the href attribute value.
-* `jqAnchor` - If an anchor tag is clicked, this parameter contains the JQuery for the anchor tag.
+* `href`   - If a gaiaHrefLink anchor tag is clicked and/or navigation via history occurs, this parameter contains the href attribute value.
+* `jqAnchor` - If a gaiaHrefLink anchor tag is clicked, this parameter contains the JQuery for the anchor tag. Otherwise, it is null.
 
 This is the basic code structure you use:
 
@@ -33,6 +35,8 @@ Here's a basic rundown of the parameters for `setOnDemandPage()`:
 * `assetBranchPath` (Optional) A branch path pointing to a page node already found in the Site XML, which contains asset nodes to use/reference for the newly added page branch path.
 * `title` (Optional)  The "title" attribute of the page. If left null or empty string, it'll be "Untitled". If you are unsure of what title to use (because the nature of the page hasn't been determined yet), you could use a string consisting of an empty space `" "` first, and later assign the title  dynamically through some other means when the  page's HTML contents are ready.
 
+To dynamically generate a uniquely-identifiable page on-the-fly, ensure you either supply a unique id for the page, or a unique branch path, for the given src.
+
 ### Simple catch-all example
 
 A simple "catch-all" pages example that involves adding **any** HTML page dynamically on the fly (uniquely identifying pages by their html page name without file extension) at site root level (without any asset dependencies), is found below. Using this approach, you could even theoretically keep your site.xml empty (i think..) without having to explicitly declare any other pages (except maybe the homepage). You'd, however, need to explicitly specify a "data-title" attribute to any ajaxified anchor link, in order to determine the the page title to set by javascript. (Or, you could determine this through some other means later, once the HTML contents  are loaded in and you could use some "data-title" attribute to be search for on on some dynamically loaded page section, etc.)
@@ -42,7 +46,7 @@ A simple "catch-all" pages example that involves adding **any** HTML page dynami
 		var gaiaOnDemandHandler = function(href, jqAnchor) { 
 			var srcURL =   Gaiajax.api.getSrcURL(href  || window.location.href);
 			if ( !Gaiajax.api.getPageBySrc(srcURL) ) { 
-               var pageId = srcURL.split("/").pop().split(".")[0];  // this could be set to a fixed string value like "myOnDemandPage" and it should still work...
+               var pageId = srcURL.split("/").pop().split(".")[0];  // this could be set to a fixed string value like "myOnDemandPage" and it should still work...but if you do so, you need to specify a unique branch in the branch parameter to uniquely identify the page. Currently, this assumes pageID will always yield a unique value from the srcURL split operation, and it assumes the srcURL runs in basic filename.ext format. Again, depending on the nature of your site links, the srcURL might be different and you need to analyse them accordingly to give a proper related branchId/pageId for it.
 				Gaiajax.api.setOnDemandPage(srcURL, "", pageId, null, jqAnchor ? (jqAnchor.data("title") || document.title) : document.title )
 			}
 		}	

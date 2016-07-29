@@ -46,7 +46,9 @@ A simple "catch-all" pages example that involves adding **any** HTML page dynami
 		var gaiaOnDemandHandler = function(href, jqAnchor) { 
 			var srcURL =   Gaiajax.api.getSrcURL(href  || window.location.href);
 			if ( !Gaiajax.api.getPageBySrc(srcURL) ) { 
-               var pageId = srcURL.split("/").pop().split(".")[0];  // this could be set to a fixed string value like "myOnDemandPage" and it should still work...but if you do so, you need to specify a unique branch in the branch parameter to uniquely identify the page. Currently, this assumes pageID will always yield a unique value from the srcURL split operation, and it assumes the srcURL runs in basic filename.ext format. Again, depending on the nature of your site links, the srcURL might be different and you need to analyse them accordingly to give a proper related branchId/pageId for it.
+              
+               var pageId = srcURL; 
+                // pageId = srcURL.split("/").pop().split(".")[0]  // for 'uniqueFileName.fileExtension' format
 				Gaiajax.api.setOnDemandPage(srcURL, "", pageId, null, jqAnchor ? (jqAnchor.data("title") || document.title) : document.title )
 			}
 		}	

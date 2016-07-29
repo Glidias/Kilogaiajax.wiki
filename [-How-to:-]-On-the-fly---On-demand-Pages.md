@@ -28,14 +28,14 @@ Here's a basic rundown of the parameters for `setOnDemandPage()`:
 `setOnDemandPage(src:String, branchPath:String, id:String, assetBranchPath:String, title:String)`
 
 * `src` (Required) The "src" attribute of the page.
-* `branchPath` (Required) Where to place this page in the Site Model XML, either at root (eg. an empty string `""`) or some available branch path location without trailing slash (eg. `"blog"` or something like `"page-container/section"`).  (NOTE: Currently, I do not have the functionality to dynamically add branches on the fly....so, the branch location must be available in the site XML already. Dynamically adding branch paths is  a Roadmap feature.)
-* `id` (Required) The "id" attribute of the page.
-* `assetBranchPath` (Optional) A branch path pointing to a page node found in the Site XML, which contains asset nodes to use for the newly added page.
+* `branchPath` (Required) The branch location to place this page in the Site Model XML, either at root (eg. an empty string `""`) or some branch path location without trailing slash (eg. `"blog"` or something like `"page-container/section"`). The branchPath is usually a unique path pointing to a specific unique page resource. If it currnetly doesn't exist, it'll create the path accordingly. If it already exists, it will replace it with the parameters defined for the page-on-demand. If it's defined as an empty string, then the "id" parameter is used as a branchPath from the root index location of the site.
+* `id` (Required) The "id" attribute of the page node.
+* `assetBranchPath` (Optional) A branch path pointing to a page node already found in the Site XML, which contains asset nodes to use/reference for the newly added page branch path.
 * `title` (Optional)  The "title" attribute of the page. If left null or empty string, it'll be "Untitled". If you are unsure of what title to use (because the nature of the page hasn't been determined yet), you could use a string consisting of an empty space `" "` first, and later assign the title  dynamically through some other means when the  page's HTML contents are ready.
 
 ### Simple catch-all example
 
-A simple "catch-all" pages example that involves adding **any** HTML page dynamically on the fly (uniquely identifying pages by their html page name without file extension) at site root level (without any asset dependencies), is found below. Using this approach, you could even theoretically keep your site.xml empty (i think..) without having to explicitly declare any other pages (except maybe the homepage). You'd, however, need to explicitly specify a "data-title" attribute to any ajaxified anchor link, in order to determine the the page title to set by javascript. (Or, you could determine this through some other means later, once the HTML content is loaded and ready)
+A simple "catch-all" pages example that involves adding **any** HTML page dynamically on the fly (uniquely identifying pages by their html page name without file extension) at site root level (without any asset dependencies), is found below. Using this approach, you could even theoretically keep your site.xml empty (i think..) without having to explicitly declare any other pages (except maybe the homepage). You'd, however, need to explicitly specify a "data-title" attribute to any ajaxified anchor link, in order to determine the the page title to set by javascript. (Or, you could determine this through some other means later, once the HTML contents  are loaded in and you could use some "data-title" attribute to be search for on on some dynamically loaded page section, etc.)
 
 
 	Gaiajax.api.onSiteXMLReady.add( function() {		
@@ -52,3 +52,5 @@ A simple "catch-all" pages example that involves adding **any** HTML page dynami
 	});
 
 Thus, this will allows you to transition seamlessly to ANY html content without having to declare them explicitly in the site.xml.
+
+The parameter "jqAnchor" for the gaiaOnDemandHandler refers to any specific clicked-on link (if any) that triggered the URL (history api) change.   The srcURL refers to the specific href relative to the site. By examining the srcURL property, you determine how should a page by dynamically loaded accordingly.
